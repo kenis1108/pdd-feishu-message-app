@@ -21,7 +21,12 @@ print_time() {
 # ==================== 步骤 0 ====================
 echo "🗑️  [0/5] 安装插件"
 STEP_START=$(node -e "console.log(Date.now())")
-npx fullstack-cli action-plugin init
+ACTION_PLUGIN_COUNT=$(node -e "const p=require('./package.json'); console.log(Object.keys(p.actionPlugins || {}).length)")
+if [ "$ACTION_PLUGIN_COUNT" -eq 0 ]; then
+  echo "   ├─ 未声明 actionPlugins，跳过插件安装"
+else
+  npx fullstack-cli action-plugin init
+fi
 print_time $STEP_START
 echo ""
 
