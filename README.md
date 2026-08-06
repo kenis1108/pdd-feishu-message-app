@@ -5,13 +5,15 @@
 
 ## 回调地址
 
-发布后把飞书开放平台的 `im.message.receive_v1` 事件回调配置到：
+飞书开放平台的 `im.message.receive_v1` 事件回调应配置到妙搭 webhook 自动化触发器的 runtime URL。
+
+触发器名固定为：
 
 ```text
-<online_url>/feishu/events
+feishuMessageWebhook
 ```
 
-健康检查：
+普通应用路由会被妙搭登录网关保护，仅用于登录态下调试：
 
 ```text
 <online_url>/feishu/health
